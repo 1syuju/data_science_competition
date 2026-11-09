@@ -1,0 +1,8 @@
+# local credentials (never commit)
+.local_secrets/
+kaggle.json
+# caches and run artifacts
+exp_output/oof_*/
+exp_output/run_*/
+__pycache__/
+.ipynb_checkpoints/
