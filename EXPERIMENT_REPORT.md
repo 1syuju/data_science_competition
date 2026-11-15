@@ -53,6 +53,7 @@
 | v51 | 0.4104（調整後） | 0.42208 | 同 v44，action 決策規則改用 bagging ×20，見第 5-4v 節 |
 | v52 | 0.4106（調整後） | 未提交 | 同 v51，point 決策規則 bagging 10 → 20，見第 5-4v 節 |
 | v53 | 0.4177（調整後） | 0.42476 | v43 候選池＋v44 起的新模型＋決策規則 bagging（action 用同場特徵），第二個最終提交候選，見第 5-4w 節 |
+| v54 | 0.4097（調整後） | 待提交 | v31 的配方完全不變，只加 action 決策規則 bagging ×20，point 與勝方和 v31 相同，⁕⁕ 候選，見第 5-4w 節 |
 
 各版本的 CV 算法不完全相同，只有 v9 和 v10 使用相同的長度對齊評估，v11 另外調整了未知選手比例，跨版本的 CV 僅供參考。
 
@@ -653,7 +654,14 @@ action 配方與 v43 相同，point 配方與 v44 相同；action 決策規則 b
 
 LB 下降來自 point：只改 action 的 v42 持平，凡是改到 point 的版本都下降，而且改得越多掉得越多。v44 起加入兩組 seed 平均的 `gru_big_point`，貪婪挑選因此把 point 配方從 v31 的 6 個模型（`gru_big_mirror` 0.324、`pt_all_fact` 0.194、`transformer_big_te` 0.162、`gru_big_point` 0.13、`gru_pemb_d40` 0.1、`pt_base_fact` 0.09）換成 4 個模型，CV 幾乎不變，LB 卻明顯較差。v53 比 v51 高 0.0027，和「action 的改動在 LB 上持平或略正」一致。
 
-**下一步 v54（已準備、暫停中）：** 完全沿用 v31 的配方（v33 候選池與快取），只加 action 決策規則 bagging，point 和 v31 相同，單獨測試決策規則 bagging。執行方式：`TTMATCH_RUN_ONLY=none`，`exp_output/oof_v54` 已從 `oof_v33` 複製。
+**v54：** 完全沿用 v31 的配方（`oof_v33` 候選池與配方快取，`TTMATCH_RUN_ONLY=none` 確保不訓練新模型），只加 action 決策規則 bagging ×20；point 決策規則維持 v31 的 bagging ×10。
+
+| | action | point | AUC | 總分 |
+|---|---:|---:|---:|---:|
+| v31 | 0.3975 | 0.2194 | 0.8107 | 0.4089 |
+| **v54** | **0.3994** | 0.2194 | 0.8107 | **0.4097** |
+
+提交檔和 v31 相比，`pointId` 與 `serverGetPoint` 完全相同，只有 4.0% 的 `actionId` 不同。這是唯一真正「只改決策規則」的版本：不依賴模擬特徵，point 也沒有被換掉，是 ⁕⁕ 的候選；LB 不低於 v31 才移動 ⁕⁕。
 
 ## 5-5. 沒有效果的嘗試（v12 之後）
 
