@@ -629,6 +629,7 @@ action 配方為 `act_mb_cat` 0.389、`transformer_big_te` 0.259、`act_mb_xgb` 
 | v47：v46 候選池改用平均配方 | 集成進行到一半時，v45 的 LB（0.42837，比 v31 低 0.0032）已推翻「平均配方在 LB 上較好」的假設，因此中止 | 未完成；平均配方不再嘗試 |
 | v48：比照 v31，加入偏重 action 損失的 `transformer_big_te_action`（action 0.8、point 0.15、勝方 0.05） | 單模型 action 0.3871（`transformer_big_te` 0.3881）、point 0.1866、AUC 0.5307；沒有被任何配方選上，結果與 v44 完全相同（0.4092） | 和 `transformer_big_te` 太相似，沒有提供多樣性；偏重 point 的做法只對 point 有效 |
 | v49：偏重 point 損失的大 Transformer `transformer_big_point`（和 `gru_big_point` 架構不同） | 單模型 action 0.3702、point 0.2002（`gru_big_point` 兩組平均 0.2061）、總分 0.3475；沒有被任何配方選上，結果與 v44 完全相同 | 連續兩個偏重損失的 NN 都沒被選上，v31 候選池在 NN 這個方向已經飽和 |
+| v50 原型：勝方後驗中「看不到的回合」改用選手實力（同場其他局的得分比例，向 0.5 收縮）取代 0.5；或把實力加進先驗 | 勝方 AUC：原本 0.8085；實力取代 0.5 為 0.7978、收縮一半 0.8044；實力加進先驗（lam 0.3／0.6）為 0.8038／0.8064 | 全部變差；勝方模型可能已吸收選手實力，實力估計本身雜訊也大；`scripts/v50_strength.py` |
 
 ## 6. 結論
 
