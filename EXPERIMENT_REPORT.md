@@ -49,6 +49,7 @@
 | v45 | 0.4073（調整後，平均配方，較不樂觀） | 0.42837 | 同 v44，改用平均配方（BAG_BLEND=3），不需模擬的低變異版本，見第 5-4u 節 |
 | v46 | 0.4077（調整後） | 未提交 | 同 v44，`gru_big_mirror_note` 多一組 seed，見第 5-5 節 |
 | v48 | 0.4092（調整後） | 同 v44（提交檔相同） | 同 v44，加入偏重 action 損失的 Transformer，沒被選上，見第 5-5 節 |
+| v49 | 0.4092（調整後） | 同 v44（提交檔相同） | 同 v48，加入偏重 point 損失的 Transformer，沒被選上，見第 5-5 節 |
 
 各版本的 CV 算法不完全相同，只有 v9 和 v10 使用相同的長度對齊評估，v11 另外調整了未知選手比例，跨版本的 CV 僅供參考。
 
@@ -627,6 +628,7 @@ action 配方為 `act_mb_cat` 0.389、`transformer_big_te` 0.259、`act_mb_xgb` 
 | v46：`gru_big_mirror_note` 多一組 seed（2 組平均），單一貪婪配方 | 單模型 point 0.1924 → 0.1955、總分 0.3403 → 0.3456；但貪婪挑選整個換掉配方（point 只剩 `gru_big_point` 0.42、`gru_big_mirror_note` 0.3、`pt_base_fact` 0.28），action 0.3972 → 0.3944，總分 0.4092 → 0.4077 | 單模型變強，集成反而下降，再次顯示單一貪婪配方的變異；支持用平均配方（v45） |
 | v47：v46 候選池改用平均配方 | 集成進行到一半時，v45 的 LB（0.42837，比 v31 低 0.0032）已推翻「平均配方在 LB 上較好」的假設，因此中止 | 未完成；平均配方不再嘗試 |
 | v48：比照 v31，加入偏重 action 損失的 `transformer_big_te_action`（action 0.8、point 0.15、勝方 0.05） | 單模型 action 0.3871（`transformer_big_te` 0.3881）、point 0.1866、AUC 0.5307；沒有被任何配方選上，結果與 v44 完全相同（0.4092） | 和 `transformer_big_te` 太相似，沒有提供多樣性；偏重 point 的做法只對 point 有效 |
+| v49：偏重 point 損失的大 Transformer `transformer_big_point`（和 `gru_big_point` 架構不同） | 單模型 action 0.3702、point 0.2002（`gru_big_point` 兩組平均 0.2061）、總分 0.3475；沒有被任何配方選上，結果與 v44 完全相同 | 連續兩個偏重損失的 NN 都沒被選上，v31 候選池在 NN 這個方向已經飽和 |
 
 ## 6. 結論
 
