@@ -1,0 +1,9 @@
+# 測試環境：Python 3.14.3、Windows 11、NVIDIA RTX 4050（CUDA 12.8）
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+torch==2.11.0
